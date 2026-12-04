@@ -46,7 +46,9 @@ def _clean_str(raw: Any) -> str | None:
     return value or None
 
 
-def _current_quota_response(user: sm.User, db: MuseumDb, now: dt.datetime) -> Dict[str, Any]:
+def _current_quota_response(
+    user: sm.User, db: MuseumDb, now: dt.datetime
+) -> Dict[str, Any]:
     quota = get_quota_remaining(user, db.session, now=now)
     sub_after = _get_user_subscription(getattr(user, "extras", None))
     return {
@@ -73,11 +75,15 @@ def _google_payload_present(payload: Dict[str, Any]) -> bool:
     )
 
 
-def _validate_google_purchase_shape(plan_type: PlanType, payload: Dict[str, Any]) -> None:
+def _validate_google_purchase_shape(
+    plan_type: PlanType, payload: Dict[str, Any]
+) -> None:
     if not _google_payload_present(payload):
         return
     if plan_type == "free":
-        raise HTTPException(status_code=400, detail="Google purchase cannot activate free plan")
+        raise HTTPException(
+            status_code=400, detail="Google purchase cannot activate free plan"
+        )
 
     incoming_token = _clean_str(payload.get("google_purchase_token"))
     product_id = _clean_str(payload.get("google_product_id"))
@@ -86,7 +92,9 @@ def _validate_google_purchase_shape(plan_type: PlanType, payload: Dict[str, Any]
     if not incoming_token:
         raise HTTPException(status_code=400, detail="google_purchase_token is required")
     if product_id != expected_product:
-        raise HTTPException(status_code=400, detail="Google product does not match plan_type")
+        raise HTTPException(
+            status_code=400, detail="Google product does not match plan_type"
+        )
     if package_name != GOOGLE_PLAY_PACKAGE_NAME:
         raise HTTPException(status_code=400, detail="Invalid Google package name")
 
@@ -111,7 +119,9 @@ def _google_purchase_token_used_by_other_user(
     return False
 
 
-def _is_duplicate_google_purchase(prev_sub: dict[str, Any], payload: Dict[str, Any]) -> bool:
+def _is_duplicate_google_purchase(
+    prev_sub: dict[str, Any], payload: Dict[str, Any]
+) -> bool:
     incoming_token = _clean_str(payload.get("google_purchase_token"))
     incoming_order = _clean_str(payload.get("google_order_id"))
     if not incoming_token and not incoming_order:
@@ -128,25 +138,37 @@ def _is_duplicate_google_purchase(prev_sub: dict[str, Any], payload: Dict[str, A
             return True
 
     return (
-        (incoming_token and incoming_token == _clean_str(prev_sub.get("google_purchase_token")))
-        or (incoming_order and incoming_order == _clean_str(prev_sub.get("google_order_id")))
+        incoming_token
+        and incoming_token == _clean_str(prev_sub.get("google_purchase_token"))
+    ) or (
+        incoming_order and incoming_order == _clean_str(prev_sub.get("google_order_id"))
     )
 
 
-def _append_google_purchase_fields(sub: dict[str, Any], payload: Dict[str, Any]) -> dict[str, Any]:
+def _append_google_purchase_fields(
+    sub: dict[str, Any], payload: Dict[str, Any]
+) -> dict[str, Any]:
     out = dict(sub)
     incoming_token = _clean_str(payload.get("google_purchase_token"))
     incoming_order = _clean_str(payload.get("google_order_id"))
     product_id = _clean_str(payload.get("google_product_id"))
     package_name = _clean_str(payload.get("google_package_name"))
     if incoming_token:
-        tokens = [str(x) for x in out.get("google_purchase_tokens", []) if str(x).strip()] if isinstance(out.get("google_purchase_tokens"), list) else []
+        tokens = (
+            [str(x) for x in out.get("google_purchase_tokens", []) if str(x).strip()]
+            if isinstance(out.get("google_purchase_tokens"), list)
+            else []
+        )
         if incoming_token not in tokens:
             tokens.append(incoming_token)
         out["google_purchase_tokens"] = tokens[-20:]
         out["google_purchase_token"] = incoming_token
     if incoming_order:
-        orders = [str(x) for x in out.get("google_order_ids", []) if str(x).strip()] if isinstance(out.get("google_order_ids"), list) else []
+        orders = (
+            [str(x) for x in out.get("google_order_ids", []) if str(x).strip()]
+            if isinstance(out.get("google_order_ids"), list)
+            else []
+        )
         if incoming_order not in orders:
             orders.append(incoming_order)
         out["google_order_ids"] = orders[-20:]
