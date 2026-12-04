@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-12-04T21:22:47Z",
+  "generatedAt": "2026-12-04T21:37:32Z",
   "sitemap": "/workspace/website/artiou/sitemap.xml",
   "summary": {
     "urlsAudited": 75,
-    "urlsPassing": 74,
-    "urlsFailing": 1,
+    "urlsPassing": 75,
+    "urlsFailing": 0,
     "urlsWithWarnings": 67
   },
   "urls": [
@@ -1215,10 +1215,16 @@
     {
       "url": "https://www.artiou.com/zh/mona-lisa-guide/",
       "type": "entity-or-static",
-      "included": false,
+      "included": true,
       "reasons": [
-        "local HTML missing: zh/mona-lisa-guide/index.html"
-      ]
+        "passes sitemap indexability/content gate"
+      ],
+      "warnings": [],
+      "path": "zh/mona-lisa-guide/index.html",
+      "title": "蒙娜丽莎在哪里？卢浮宫展厅位置与现场看画指南 | Artiou",
+      "h1": "蒙娜丽莎在哪里？现场怎么看这幅画",
+      "canonical": "https://www.artiou.com/zh/mona-lisa-guide/",
+      "bodyChars": 1878
     },
     {
       "url": "https://www.artiou.com/en/winged-victory-samothrace-guide/",
