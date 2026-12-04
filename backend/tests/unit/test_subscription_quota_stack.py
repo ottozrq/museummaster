@@ -463,6 +463,7 @@ def test_apply_scan_pack_preserves_pro_fields():
 
 def test_google_purchase_shape_requires_expected_product_and_package():
     from fastapi import HTTPException
+
     from src.routes.subscription import _validate_google_purchase_shape
 
     _validate_google_purchase_shape(
