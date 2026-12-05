@@ -1,11 +1,11 @@
 {
-  "generatedAt": "2026-06-22T23:58:55Z",
-  "sitemap": "/Users/otto/Projects/museummaster/website/artiou/sitemap.xml",
+  "generatedAt": "2026-12-04T21:37:32Z",
+  "sitemap": "/workspace/website/artiou/sitemap.xml",
   "summary": {
-    "urlsAudited": 72,
-    "urlsPassing": 72,
+    "urlsAudited": 75,
+    "urlsPassing": 75,
     "urlsFailing": 0,
-    "urlsWithWarnings": 65
+    "urlsWithWarnings": 67
   },
   "urls": [
     {
@@ -18,9 +18,9 @@
       "warnings": [],
       "path": "zh/index.html",
       "title": "艺游 - Artiou",
-      "h1": "把展厅装进你的口袋",
+      "h1": "不跟团，也能在海外博物馆看懂作品",
       "canonical": "https://www.artiou.com/zh/",
-      "bodyChars": 2013
+      "bodyChars": 2387
     },
     {
       "url": "https://www.artiou.com/en/",
@@ -64,7 +64,7 @@
       "title": "Best Museums in Paris: First-Time Visitor Guide, Routes & Tips | Artiou",
       "h1": "Choose better museum days in Paris",
       "canonical": "https://www.artiou.com/en/paris-museum-guide/",
-      "bodyChars": 21063
+      "bodyChars": 21475
     },
     {
       "url": "https://www.artiou.com/zh/paris-museum-guide/",
@@ -80,7 +80,7 @@
       "title": "巴黎最佳博物馆：第一次参观路线、选馆和实用建议 | Artiou",
       "h1": "把巴黎的观展日选对",
       "canonical": "https://www.artiou.com/zh/paris-museum-guide/",
-      "bodyChars": 3717
+      "bodyChars": 5863
     },
     {
       "url": "https://www.artiou.com/fr/paris-museum-guide/",
@@ -354,10 +354,10 @@
         "museum guide has few internal links (0, target 3+)"
       ],
       "path": "fr/london-museum-guide/index.html",
-      "title": "Guide des musées de Londres | Artiou",
-      "h1": "Construire des journées musée plus calmes à Londres",
+      "title": "Musées à Londres : lesquels visiter ? | Artiou",
+      "h1": "Quels musées visiter à Londres pour une première fois ?",
       "canonical": "https://www.artiou.com/fr/london-museum-guide/",
-      "bodyChars": 6742
+      "bodyChars": 7533
     },
     {
       "url": "https://www.artiou.com/en/lyon-museum-guide/",
@@ -370,10 +370,10 @@
         "museum guide has few internal links (0, target 3+)"
       ],
       "path": "en/lyon-museum-guide/index.html",
-      "title": "Best Museums in Lyon: One-Day Museum Guide | Artiou",
-      "h1": "Best museums in Lyon: start with three clear anchors",
+      "title": "Lyon Museums Open on Monday: Best Picks & One-Day Route | Artiou",
+      "h1": "Lyon museums open on Monday: best picks and one-day route",
       "canonical": "https://www.artiou.com/en/lyon-museum-guide/",
-      "bodyChars": 9770
+      "bodyChars": 14770
     },
     {
       "url": "https://www.artiou.com/zh/lyon-museum-guide/",
@@ -1144,7 +1144,25 @@
       "title": "Louvre First-Time Visitor Guide: Routes, Must-Sees & Practical Tips | Artiou",
       "h1": "Louvre first-time visitor guide",
       "canonical": "https://www.artiou.com/en/louvre-first-time-visitor-guide/",
-      "bodyChars": 8076
+      "bodyChars": 9114
+    },
+    {
+      "url": "https://www.artiou.com/zh/louvre-first-time-visitor-guide/",
+      "type": "museum-guide",
+      "included": true,
+      "reasons": [
+        "passes sitemap indexability/content gate"
+      ],
+      "warnings": [
+        "museum guide body is thin (3084 chars, target 3500+)",
+        "museum guide missing practical-info signal",
+        "museum guide has few internal links (0, target 3+)"
+      ],
+      "path": "zh/louvre-first-time-visitor-guide/index.html",
+      "title": "卢浮宫第一次参观指南：1/2/3 小时路线与必看作品 | Artiou",
+      "h1": "卢浮宫第一次参观指南",
+      "canonical": "https://www.artiou.com/zh/louvre-first-time-visitor-guide/",
+      "bodyChars": 3084
     },
     {
       "url": "https://www.artiou.com/en/musee-orsay-guide/",
@@ -1157,10 +1175,28 @@
         "museum guide has few internal links (0, target 3+)"
       ],
       "path": "en/musee-orsay-guide/index.html",
-      "title": "Musée d’Orsay Guide: First-Time Routes, Must-Sees & Tips | Artiou",
+      "title": "Musée d’Orsay Guide for First-Time Visitors: Impressionism, Routes & Tips | Artiou",
       "h1": "Musée d’Orsay first-time guide",
       "canonical": "https://www.artiou.com/en/musee-orsay-guide/",
-      "bodyChars": 9784
+      "bodyChars": 10634
+    },
+    {
+      "url": "https://www.artiou.com/zh/musee-orsay-guide/",
+      "type": "museum-guide",
+      "included": true,
+      "reasons": [
+        "passes sitemap indexability/content gate"
+      ],
+      "warnings": [
+        "museum guide body is thin (2629 chars, target 3500+)",
+        "museum guide missing practical-info signal",
+        "museum guide has few internal links (0, target 3+)"
+      ],
+      "path": "zh/musee-orsay-guide/index.html",
+      "title": "奥赛博物馆第一次参观指南：印象派与 1/2/3 小时路线 | Artiou",
+      "h1": "第一次逛奥赛，先看懂光和生活",
+      "canonical": "https://www.artiou.com/zh/musee-orsay-guide/",
+      "bodyChars": 2629
     },
     {
       "url": "https://www.artiou.com/en/mona-lisa-guide/",
@@ -1174,7 +1210,21 @@
       "title": "Where to See the Mona Lisa in the Louvre | Artiou Guide",
       "h1": "Where to see the Mona Lisa in the Louvre",
       "canonical": "https://www.artiou.com/en/mona-lisa-guide/",
-      "bodyChars": 5682
+      "bodyChars": 6591
+    },
+    {
+      "url": "https://www.artiou.com/zh/mona-lisa-guide/",
+      "type": "entity-or-static",
+      "included": true,
+      "reasons": [
+        "passes sitemap indexability/content gate"
+      ],
+      "warnings": [],
+      "path": "zh/mona-lisa-guide/index.html",
+      "title": "蒙娜丽莎在哪里？卢浮宫展厅位置与现场看画指南 | Artiou",
+      "h1": "蒙娜丽莎在哪里？现场怎么看这幅画",
+      "canonical": "https://www.artiou.com/zh/mona-lisa-guide/",
+      "bodyChars": 1878
     },
     {
       "url": "https://www.artiou.com/en/winged-victory-samothrace-guide/",
@@ -1188,7 +1238,7 @@
       "title": "Winged Victory of Samothrace Guide: Louvre Location & Meaning | Artiou",
       "h1": "Winged Victory of Samothrace Louvre guide",
       "canonical": "https://www.artiou.com/en/winged-victory-samothrace-guide/",
-      "bodyChars": 4125
+      "bodyChars": 4840
     },
     {
       "url": "https://www.artiou.com/en/venus-de-milo-guide/",
