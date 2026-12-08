@@ -97,8 +97,8 @@ EOF
 两条核心中文页的 canonical、robots、hreflang：
 
 ```bash
-curl -sS https://www.artiou.com/zh/ | grep -E 'rel="canonical"|name="robots"|hreflang'
-curl -sS https://www.artiou.com/zh/paris-museum-guide/ | grep -E 'rel="canonical"|name="robots"|hreflang'
+curl -sS https://www.artiou.com/zh/ | tr '\n' ' ' | grep -oE '<link[^>]*(canonical|hreflang)[^>]*>|<meta[^>]*name="robots"[^>]*>' | tr -s ' '
+curl -sS https://www.artiou.com/zh/paris-museum-guide/ | tr '\n' ' ' | grep -oE '<link[^>]*(canonical|hreflang)[^>]*>|<meta[^>]*name="robots"[^>]*>' | tr -s ' '
 ```
 
 仓库内扫描组合语言路径：
