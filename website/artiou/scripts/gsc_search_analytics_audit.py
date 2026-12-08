@@ -16,6 +16,7 @@ DIMENSIONS = {
 }
 INTERPRETATION = "Search Analytics dimension totals are separate aggregates. Query/query×page can omit anonymized queries and therefore must not be treated as a site total or used alone for CTR conclusions; site-level totals use the property total (no dimensions), page dimension for page-level analysis, query/query×page for opportunity analysis only."
 REPORTING_BASELINE = "Site-level clicks/impressions in weekly reports: property total (no dimensions). This is what artiou weekly reports have used since 2026-10-31 (based on a 2026-10-01..10-28 diagnostic that found page impressions exceed property by +73 while clicks reconcile). Page-level analysis: page dimension with exact-page filters. Query and query×page: opportunity/coverage analysis only; never summed with page/property and never used to derive CTR."
+LIMITATIONS = ["No Search Console UI session was available to independently read the UI total in this run.", "CTR is computed only from returned aggregate rows; no zero-click dimension is used to infer CTR.", "The API response is sampled/thresholded by Google and dimensional totals are not additive across dimensions."]
 
 def token() -> str:
     return subprocess.check_output(["gcloud", "auth", "application-default", "print-access-token", "--quiet"], text=True, stderr=subprocess.DEVNULL, timeout=30).strip()
@@ -59,10 +60,14 @@ def main() -> int:
         first = query(tok, body)
         time.sleep(args.delay)
         second = query(tok, body)
-        entry = {"request": body, "metrics": metrics(second.get("rows", [])), "identical": first == second}
-        if args.include_raw:
-            entry["first"] = {"metrics": metrics(first.get("rows", [])), "raw": first}
-            entry["second"] = {"metrics": metrics(second.get("rows", [])), "raw": second}
+        rows = second.get("rows", [])
+        if not rows:
+            entry = {"request": body, "metrics": None, "identical": None, "note": "not read"}
+        else:
+            entry = {"request": body, "metrics": metrics(rows), "identical": first == second}
+            if args.include_raw:
+                entry["first"] = {"metrics": metrics(first.get("rows", [])), "raw": first}
+                entry["second"] = {"metrics": metrics(rows), "raw": second}
         results[state]["property"] = entry
         time.sleep(args.delay)
         for name, dims in DIMENSIONS.items():
@@ -76,16 +81,25 @@ def main() -> int:
                 entry["second"] = {"metrics": metrics(second.get("rows", [])), "raw": second}
             results[state][name] = entry
             time.sleep(args.delay)
-    audit = {"generatedAt": generated.isoformat().replace("+00:00", "Z"), "property": PROPERTY, "window": {"startDate": start_date, "endDate": end_date}, "commonParameters": {"searchType": "web", "rowLimit": 25000, "dimensionFilterGroups": [], "filters": "none"}, "results": results, "interpretation": INTERPRETATION, "reportingBaseline": REPORTING_BASELINE, "revision": args.revision, "limitations": ["No Search Console UI session was available to independently read the UI total in this run.", "CTR is computed only from returned aggregate rows; no zero-click dimension is used to infer CTR.", "The API response is sampled/thresholded by Google and dimensional totals are not additive across dimensions."]}
+    audit = {
+        "generatedAt": generated.isoformat().replace("+00:00", "Z"),
+        "property": PROPERTY,
+        "window": {"startDate": start_date, "endDate": end_date},
+        "commonParameters": {"searchType": "web", "rowLimit": 25000, "dimensionFilterGroups": [], "filters": "none"},
+        "interpretation": INTERPRETATION,
+        "limitations": LIMITATIONS,
+        "reportingBaseline": REPORTING_BASELINE,
+        "revision": args.revision,
+        "results": results
+    }
     out = Path(args.out_dir); out.mkdir(parents=True, exist_ok=True)
     stem = f"artiou_gsc_search_analytics_audit_{start_date}_{end_date}"
     jp = out/(stem+".json"); mp = out/(stem+".md")
-    audit["artifacts"] = {"json": str(jp), "markdown": str(mp)}
     jp.write_text(json.dumps(audit, ensure_ascii=False, indent=2), encoding="utf-8")
     lines = [f"# Artiou GSC Search Analytics dimension audit — {start_date} to {end_date}", "", "## Scope and fixed request parameters", "", f"- Property: `{PROPERTY}`", f"- Window: `{start_date}` — `{end_date}` (inclusive)", "- `searchType`: `web`; `rowLimit`: `25000`; filters: none; `dataState`: `FINAL` and `ALL`.", "- Each state/dimension was requested twice with a short delay; `identical` is recorded in JSON.", "", "## Results", "", "| dataState | dimension | rows | clicks | impressions | CTR | repeated response |", "|---|---|---:|---:|---:|---:|---|"]
     for state in ["final", "all"]:
         x = results[state]["property"]; m = x["metrics"]
-        if m is None or m.get("row_count") is None:
+        if m is None:
             lines.append(f"| {state.upper()} | property | not read | — | — | — | — |")
         else:
             ctr = "—" if m["ctr"] is None else f"{m['ctr']:.4%}"
@@ -101,7 +115,7 @@ def main() -> int:
             lines.append(f"| {state.upper()} | {name} | {m['row_count']} | {m['clicks']} | {m['impressions']} | {ctr} | {ident} |")
     prop_m = results["final"].get("property", {}).get("metrics")
     page_m = results["final"].get("page", {}).get("metrics")
-    if prop_m and page_m and prop_m.get("impressions") is not None and page_m.get("impressions") is not None:
+    if prop_m is not None and page_m is not None:
         imp_diff = page_m["impressions"] - prop_m["impressions"]
         click_diff = page_m["clicks"] - prop_m["clicks"]
         imp_sign = "+" if imp_diff >= 0 else ""
@@ -109,7 +123,7 @@ def main() -> int:
         residual_note = f"- Residual note: in this window page impressions exceed property by {imp_sign}{int(imp_diff)} ({page_m['impressions']:,} vs {prop_m['impressions']:,}); clicks {'reconcile' if click_diff == 0 else f'differ by {click_sign}{int(click_diff)}'} ({page_m['clicks']} {'=' if click_diff == 0 else 'vs'} {prop_m['clicks']}). Record residuals, do not normalize."
     else:
         residual_note = "- Residual note: property metrics not read; residual cannot be computed."
-    lines += ["", "## Interpretation", "", audit["interpretation"], "", "- Do not sum or substitute query/query×page for the page total: Google Search Console anonymizes/thresholds some query data, so a zero-click query aggregate alongside page clicks is a reporting-dimension discrepancy, not evidence that the pages had no clicks.", "", "## Reporting baseline", "", "- Site-level clicks/impressions in weekly reports: property total (no dimensions). This is what artiou weekly reports have used since 2026-10-31 (based on a 2026-10-01..10-28 diagnostic that found page impressions exceed property by +73 while clicks reconcile).", "- Page-level analysis: page dimension with exact-page filters.", "- Query and query×page: opportunity/coverage analysis only; never summed with page/property and never used to derive CTR.", residual_note, "", "## Limitations", "", *[f"- {x}" for x in audit["limitations"]], "", f"Raw JSON: `{jp}` (repo copy omits raw rows; rerun the script with --include-raw for row-level data)", ""]
+    lines += ["", "## Interpretation", "", audit["interpretation"], "", "- Do not sum or substitute query/query×page for the page total: Google Search Console anonymizes/thresholds some query data, so a zero-click query aggregate alongside page clicks is a reporting-dimension discrepancy, not evidence that the pages had no clicks.", "", "## Reporting baseline", "", "- Site-level clicks/impressions in weekly reports: property total (no dimensions). This is what artiou weekly reports have used since 2026-10-31 (based on a 2026-10-01..10-28 diagnostic that found page impressions exceed property by +73 while clicks reconcile).", "- Page-level analysis: page dimension with exact-page filters.", "- Query and query×page: opportunity/coverage analysis only; never summed with page/property and never used to derive CTR.", residual_note, "", "## Limitations", "", *[f"- {x}" for x in LIMITATIONS], "", f"Raw JSON: `{jp}` (repo copy omits raw rows; rerun the script with --include-raw for row-level data)", ""]
     mp.write_text("\n".join(lines), encoding="utf-8")
     print(json.dumps({"json": str(jp), "markdown": str(mp), "summary": {s: {d: results[s][d]["metrics"] for d in ["property"] + list(DIMENSIONS)} for s in results}}, ensure_ascii=False, indent=2))
 
