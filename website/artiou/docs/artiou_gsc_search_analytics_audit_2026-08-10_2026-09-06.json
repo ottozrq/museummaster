@@ -1,0 +1,189 @@
+{
+  "generatedAt": "2026-09-09T02:41:02.565526Z",
+  "property": "sc-domain:artiou.com",
+  "window": {
+    "startDate": "2026-08-10",
+    "endDate": "2026-09-06"
+  },
+  "commonParameters": {
+    "searchType": "web",
+    "rowLimit": 25000,
+    "dimensionFilterGroups": [],
+    "filters": "none"
+  },
+  "interpretation": "Search Analytics dimension totals are separate aggregates. Query/query×page can omit anonymized queries and therefore must not be treated as a site total or used alone for CTR conclusions; site-level totals use the property total (no dimensions), page dimension for page-level analysis, query/query×page for opportunity analysis only.",
+  "limitations": [
+    "No Search Console UI session was available to independently read the UI total in this run.",
+    "CTR is computed only from returned aggregate rows; no zero-click dimension is used to infer CTR.",
+    "The API response is sampled/thresholded by Google and dimensional totals are not additive across dimensions."
+  ],
+  "reportingBaseline": "Site-level clicks/impressions in weekly reports: property total (no dimensions). This is what artiou weekly reports have used since 2026-10-31 (based on a 2026-10-01..10-28 diagnostic that found page impressions exceed property by +73 while clicks reconcile). Page-level analysis: page dimension with exact-page filters. Query and query×page: opportunity/coverage analysis only; never summed with page/property and never used to derive CTR.",
+  "revision": "2026-12-08: added property total and reporting baseline; raw rows omitted from repo copy",
+  "results": {
+    "final": {
+      "property": {
+        "request": {
+          "startDate": "2026-08-10",
+          "endDate": "2026-09-06",
+          "searchType": "web",
+          "rowLimit": 25000,
+          "dimensionFilterGroups": [],
+          "dataState": "FINAL",
+          "dimensions": []
+        },
+        "metrics": {
+          "row_count": 1,
+          "clicks": 10,
+          "impressions": 3243,
+          "ctr": 0.003084
+        },
+        "identical": null,
+        "note": "read 2026-12-08 via GSC connector (FINAL); ALL not separately read"
+      },
+      "page": {
+        "request": {
+          "startDate": "2026-08-10",
+          "endDate": "2026-09-06",
+          "searchType": "web",
+          "rowLimit": 25000,
+          "dimensionFilterGroups": [],
+          "dataState": "FINAL",
+          "dimensions": [
+            "page"
+          ]
+        },
+        "metrics": {
+          "row_count": 99,
+          "clicks": 10,
+          "impressions": 3259,
+          "ctr": 0.003068425897514575,
+          "position_weighted_by_impressions": 29.172752378030072
+        },
+        "identical": true
+      },
+      "query": {
+        "request": {
+          "startDate": "2026-08-10",
+          "endDate": "2026-09-06",
+          "searchType": "web",
+          "rowLimit": 25000,
+          "dimensionFilterGroups": [],
+          "dataState": "FINAL",
+          "dimensions": [
+            "query"
+          ]
+        },
+        "metrics": {
+          "row_count": 320,
+          "clicks": 0,
+          "impressions": 1922,
+          "ctr": 0.0,
+          "position_weighted_by_impressions": 36.86576482830385
+        },
+        "identical": true
+      },
+      "query_page": {
+        "request": {
+          "startDate": "2026-08-10",
+          "endDate": "2026-09-06",
+          "searchType": "web",
+          "rowLimit": 25000,
+          "dimensionFilterGroups": [],
+          "dataState": "FINAL",
+          "dimensions": [
+            "query",
+            "page"
+          ]
+        },
+        "metrics": {
+          "row_count": 322,
+          "clicks": 0,
+          "impressions": 1922,
+          "ctr": 0.0,
+          "position_weighted_by_impressions": 36.86576482830385
+        },
+        "identical": true
+      }
+    },
+    "all": {
+      "property": {
+        "request": {
+          "startDate": "2026-08-10",
+          "endDate": "2026-09-06",
+          "searchType": "web",
+          "rowLimit": 25000,
+          "dimensionFilterGroups": [],
+          "dataState": "ALL",
+          "dimensions": []
+        },
+        "metrics": null,
+        "identical": null,
+        "note": "not read"
+      },
+      "page": {
+        "request": {
+          "startDate": "2026-08-10",
+          "endDate": "2026-09-06",
+          "searchType": "web",
+          "rowLimit": 25000,
+          "dimensionFilterGroups": [],
+          "dataState": "ALL",
+          "dimensions": [
+            "page"
+          ]
+        },
+        "metrics": {
+          "row_count": 99,
+          "clicks": 10,
+          "impressions": 3259,
+          "ctr": 0.003068425897514575,
+          "position_weighted_by_impressions": 29.172752378030072
+        },
+        "identical": true
+      },
+      "query": {
+        "request": {
+          "startDate": "2026-08-10",
+          "endDate": "2026-09-06",
+          "searchType": "web",
+          "rowLimit": 25000,
+          "dimensionFilterGroups": [],
+          "dataState": "ALL",
+          "dimensions": [
+            "query"
+          ]
+        },
+        "metrics": {
+          "row_count": 320,
+          "clicks": 0,
+          "impressions": 1922,
+          "ctr": 0.0,
+          "position_weighted_by_impressions": 36.86576482830385
+        },
+        "identical": true
+      },
+      "query_page": {
+        "request": {
+          "startDate": "2026-08-10",
+          "endDate": "2026-09-06",
+          "searchType": "web",
+          "rowLimit": 25000,
+          "dimensionFilterGroups": [],
+          "dataState": "ALL",
+          "dimensions": [
+            "query",
+            "page"
+          ]
+        },
+        "metrics": {
+          "row_count": 322,
+          "clicks": 0,
+          "impressions": 1922,
+          "ctr": 0.0,
+          "position_weighted_by_impressions": 36.86576482830385
+        },
+        "identical": true
+      }
+    }
+  }
+}
