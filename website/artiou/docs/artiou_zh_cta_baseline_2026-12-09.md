@@ -61,7 +61,7 @@ Hero 按钮：「先选适合你的路线」（路线选择 CTA，不是“收�
 
 `/zh/` 的「先看中文指南」在同一次模拟中不产生事件。
 
-`getPageContext`（脚本第 39–48 行）字段：`page`、`path`、`page_path`、`source_path`（均为 `location.pathname`）、`source_page_type`、`language`（取 `<html lang>`，否则用 URL 前缀）。另有粗粒度标记 `has_utm_source`、`has_utm_medium`、`has_utm_campaign`。每次事件都带上 `page` / `path` / `page_path` / `source_path`（等于当前页路径）和 `language=zh-Hans`。模拟时这三个 UTM 标记均为 `0`。
+`getPageContext`（脚本第 39–48 行）字段：`page`、`path`、`page_path`、`source_path`（均为 `location.pathname`）、`source_page_type`、`language`（取 `<html lang>`，否则用 URL 前缀）。另有粗粒度标记 `has_utm_source`、`has_utm_medium`、`has_utm_campaign`。两张中文页上的每次事件都带上 `page` / `path` / `page_path` / `source_path`（等于该页路径）和 `language=zh-Hans`。同一次模拟中 `/en/` 的事件为 `language=en`。模拟时这三个 UTM 标记均为 `0`。
 
 ## 指标读回
 
@@ -107,7 +107,7 @@ curl -sS -o /tmp/artiou-static-site.js -w 'status=%{http_code} bytes=%{size_down
 sha256sum /tmp/artiou-static-site.js website/artiou/static-site.js
 ```
 
-首屏引文（指南页命中应落在 hero 之外的更下方行）：
+首屏引文（`/zh/` 的 grep 也会命中 meta 第 9、31、42 行；指南页 grep 也会命中 hero 第 108、111、112 行，该 hero 为第 102–125 行）：
 
 ```bash
 grep -n '给中国游客的博物馆 AI 讲解\|用拍照识展和中文语音讲解\|到馆内打开 App 边走边听\|旅行前收藏路线' website/artiou/zh/index.html
@@ -128,8 +128,8 @@ curl -sS -o /dev/null -w '%{http_code} %{redirect_url}\n' 'https://artiou.com/'
 curl -sS -o /tmp/artiou-index.html -w 'status=%{http_code} bytes=%{size_download}\n' 'https://www.artiou.com/index.html'
 sha256sum /tmp/artiou-index.html website/artiou/index.html
 grep -n 'location.replace\|canonical\|noindex' website/artiou/index.html
-curl -sS 'https://www.artiou.com/zh/' | grep -oE '<link rel="alternate" hreflang="x-default"[^>]*>'
-curl -sS 'https://www.artiou.com/zh/paris-museum-guide/' | grep -oE '<link rel="alternate" hreflang="x-default"[^>]*>'
+curl -sS 'https://www.artiou.com/zh/' | tr '\n' ' ' | sed 's/  */ /g' | grep -oE '<link rel="alternate" hreflang="x-default" [^>]*>'
+curl -sS 'https://www.artiou.com/zh/paris-museum-guide/' | tr '\n' ' ' | sed 's/  */ /g' | grep -oE '<link rel="alternate" hreflang="x-default" [^>]*>'
 ```
 
 线上 SEO 冒烟（仓库根目录，脚本路径 `website/artiou/scripts/live-seo-smoke.py`）：
