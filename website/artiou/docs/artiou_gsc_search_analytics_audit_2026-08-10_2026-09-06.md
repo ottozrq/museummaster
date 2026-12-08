@@ -13,19 +13,20 @@
 |---|---|---:|---:|---:|---:|---|
 | FINAL | property | 1 | 10 | 3243 | 0.3084% | — |
 | FINAL | page | 99 | 10 | 3259 | 0.3068% | yes |
-| FINAL | query | 320 | 0 | 1922 | 0.0000% | yes |
-| FINAL | query_page | 322 | 0 | 1922 | 0.0000% | yes |
+| FINAL | query | 320 | 0 | 1922 | — | yes |
+| FINAL | query_page | 322 | 0 | 1922 | — | yes |
+| ALL | property | not read | — | — | — | — |
 | ALL | page | 99 | 10 | 3259 | 0.3068% | yes |
-| ALL | query | 320 | 0 | 1922 | 0.0000% | yes |
-| ALL | query_page | 322 | 0 | 1922 | 0.0000% | yes |
+| ALL | query | 320 | 0 | 1922 | — | yes |
+| ALL | query_page | 322 | 0 | 1922 | — | yes |
 
 ## Interpretation
 
-Search Analytics dimension totals are separate aggregates. Query/query×page can omit anonymized queries and therefore must not be treated as a site total or used alone for CTR conclusions; page is the selected site-level reporting baseline for this audit, while UI totals may differ by product/reporting pipeline and should be recorded separately when available.
+Search Analytics dimension totals are separate aggregates. Query/query×page can omit anonymized queries and therefore must not be treated as a site total or used alone for CTR conclusions; site-level totals use the property total (no dimensions), page dimension for page-level analysis, query/query×page for opportunity analysis only.
 
 - Do not sum or substitute query/query×page for the page total: Google Search Console anonymizes/thresholds some query data, so a zero-click query aggregate alongside page clicks is a reporting-dimension discrepancy, not evidence that the pages had no clicks.
 
-## Reporting baseline (updated 2026-12-08)
+## Reporting baseline
 
 - Site-level clicks/impressions in weekly reports: property total (no dimensions). This is what artiou weekly reports have used since 2026-10-31 (based on a 2026-10-01..10-28 diagnostic that found page impressions exceed property by +73 while clicks reconcile).
 - Page-level analysis: page dimension with exact-page filters.

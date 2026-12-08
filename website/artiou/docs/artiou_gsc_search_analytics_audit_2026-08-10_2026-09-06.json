@@ -11,7 +11,7 @@
     "dimensionFilterGroups": [],
     "filters": "none"
   },
-  "interpretation": "Search Analytics dimension totals are separate aggregates. Query/query×page can omit anonymized queries and therefore must not be treated as a site total or used alone for CTR conclusions; page is the selected site-level reporting baseline for this audit, while UI totals may differ by product/reporting pipeline and should be recorded separately when available.",
+  "interpretation": "Search Analytics dimension totals are separate aggregates. Query/query×page can omit anonymized queries and therefore must not be treated as a site total or used alone for CTR conclusions; site-level totals use the property total (no dimensions), page dimension for page-level analysis, query/query×page for opportunity analysis only.",
   "limitations": [
     "No Search Console UI session was available to independently read the UI total in this run.",
     "CTR is computed only from returned aggregate rows; no zero-click dimension is used to infer CTR.",
