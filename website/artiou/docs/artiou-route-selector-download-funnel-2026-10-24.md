@@ -2,7 +2,7 @@
 
 ## Scope and data limits
 
-Read-only Umami audit for `www.artiou.com`, 28-day UTC window ending 2026-10-24 23:59. Website ID `6f206180-48a8-454d-a1af-a8f45fdee150`. No site or analytics changes. Current definitions cross-checked against `analytics-events.md` and `artiou_zh_cta_baseline_2026-09-09.md`.
+Read-only Umami audit for `www.artiou.com`, 28-day UTC window ending 2026-10-24 23:59. Website ID `6f206180-48a8-454d-a1af-a8f45fdee150`. No site or analytics changes. Current definitions cross-checked against `analytics-events.md` and `artiou_zh_cta_baseline_2026-12-09.md`.
 
 ## Funnel (observed events, not a conversion rate)
 
