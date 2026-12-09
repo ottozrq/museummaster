@@ -80,3 +80,22 @@ jobs:
           export PATH="$HOME/.local/bin:$PATH"
           poetry run task lint
 
+  sitemap-lastmod:
+    runs-on: ubuntu-22.04
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11.7'
+
+      - name: Run sitemap lastmod unit tests
+        run: python3 website/artiou/scripts/test_audit_sitemap_lastmod.py
+
+      - name: Audit sitemap lastmod dates
+        run: python3 website/artiou/scripts/audit-sitemap-lastmod.py
+
