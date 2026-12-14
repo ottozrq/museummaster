@@ -1580,6 +1580,42 @@
     <lastmod>2026-12-09</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <xhtml:link
+      rel="alternate"
+      hreflang="zh-Hans"
+      href="https://www.artiou.com/zh/monet-water-lilies-guide/"
+    />
+    <xhtml:link
+      rel="alternate"
+      hreflang="en"
+      href="https://www.artiou.com/en/monet-water-lilies-guide/"
+    />
+    <xhtml:link
+      rel="alternate"
+      hreflang="x-default"
+      href="https://www.artiou.com/en/monet-water-lilies-guide/"
+    />
+  </url>
+  <url>
+    <loc>https://www.artiou.com/zh/monet-water-lilies-guide/</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link
+      rel="alternate"
+      hreflang="zh-Hans"
+      href="https://www.artiou.com/zh/monet-water-lilies-guide/"
+    />
+    <xhtml:link
+      rel="alternate"
+      hreflang="en"
+      href="https://www.artiou.com/en/monet-water-lilies-guide/"
+    />
+    <xhtml:link
+      rel="alternate"
+      hreflang="x-default"
+      href="https://www.artiou.com/en/monet-water-lilies-guide/"
+    />
   </url>
 
 </urlset>
