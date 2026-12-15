@@ -63,6 +63,17 @@ jobs:
           export PATH="$HOME/.local/bin:$PATH"
           poetry install
 
+      - name: Assert PyJWT owns the jwt module
+        working-directory: backend
+        run: |
+          export PATH="$HOME/.local/bin:$PATH"
+          if poetry show --no-ansi jwt >/dev/null 2>&1; then
+            echo "PyPI package 'jwt' is installed and overwrites PyJWT's jwt module."
+            poetry show --no-ansi jwt
+            exit 1
+          fi
+          poetry run python -c "from jwt.exceptions import InvalidTokenError"
+
       - name: Run tests
         working-directory: backend
         env:
