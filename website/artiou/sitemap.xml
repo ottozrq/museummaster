@@ -1529,39 +1529,129 @@
   </url>
   <url>
     <loc>https://www.artiou.com/en/louvre-first-time-visitor-guide/</loc>
-    <lastmod>2026-09-09</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <xhtml:link
+      rel="alternate"
+      hreflang="zh-Hans"
+      href="https://www.artiou.com/zh/louvre-first-time-visitor-guide/"
+    />
+    <xhtml:link
+      rel="alternate"
+      hreflang="en"
+      href="https://www.artiou.com/en/louvre-first-time-visitor-guide/"
+    />
+    <xhtml:link
+      rel="alternate"
+      hreflang="x-default"
+      href="https://www.artiou.com/en/louvre-first-time-visitor-guide/"
+    />
   </url>
   <url>
     <loc>https://www.artiou.com/zh/louvre-first-time-visitor-guide/</loc>
-    <lastmod>2026-12-12</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <xhtml:link
+      rel="alternate"
+      hreflang="zh-Hans"
+      href="https://www.artiou.com/zh/louvre-first-time-visitor-guide/"
+    />
+    <xhtml:link
+      rel="alternate"
+      hreflang="en"
+      href="https://www.artiou.com/en/louvre-first-time-visitor-guide/"
+    />
+    <xhtml:link
+      rel="alternate"
+      hreflang="x-default"
+      href="https://www.artiou.com/en/louvre-first-time-visitor-guide/"
+    />
   </url>
   <url>
     <loc>https://www.artiou.com/en/musee-orsay-guide/</loc>
-    <lastmod>2026-08-15</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <xhtml:link
+      rel="alternate"
+      hreflang="zh-Hans"
+      href="https://www.artiou.com/zh/musee-orsay-guide/"
+    />
+    <xhtml:link
+      rel="alternate"
+      hreflang="en"
+      href="https://www.artiou.com/en/musee-orsay-guide/"
+    />
+    <xhtml:link
+      rel="alternate"
+      hreflang="x-default"
+      href="https://www.artiou.com/en/musee-orsay-guide/"
+    />
   </url>
   <url>
     <loc>https://www.artiou.com/zh/musee-orsay-guide/</loc>
-    <lastmod>2026-11-07</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <xhtml:link
+      rel="alternate"
+      hreflang="zh-Hans"
+      href="https://www.artiou.com/zh/musee-orsay-guide/"
+    />
+    <xhtml:link
+      rel="alternate"
+      hreflang="en"
+      href="https://www.artiou.com/en/musee-orsay-guide/"
+    />
+    <xhtml:link
+      rel="alternate"
+      hreflang="x-default"
+      href="https://www.artiou.com/en/musee-orsay-guide/"
+    />
   </url>
   <url>
     <loc>https://www.artiou.com/en/mona-lisa-guide/</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <xhtml:link
+      rel="alternate"
+      hreflang="zh-Hans"
+      href="https://www.artiou.com/zh/mona-lisa-guide/"
+    />
+    <xhtml:link
+      rel="alternate"
+      hreflang="en"
+      href="https://www.artiou.com/en/mona-lisa-guide/"
+    />
+    <xhtml:link
+      rel="alternate"
+      hreflang="x-default"
+      href="https://www.artiou.com/en/mona-lisa-guide/"
+    />
   </url>
   <url>
     <loc>https://www.artiou.com/zh/mona-lisa-guide/</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <xhtml:link
+      rel="alternate"
+      hreflang="zh-Hans"
+      href="https://www.artiou.com/zh/mona-lisa-guide/"
+    />
+    <xhtml:link
+      rel="alternate"
+      hreflang="en"
+      href="https://www.artiou.com/en/mona-lisa-guide/"
+    />
+    <xhtml:link
+      rel="alternate"
+      hreflang="x-default"
+      href="https://www.artiou.com/en/mona-lisa-guide/"
+    />
   </url>
   <url>
     <loc>https://www.artiou.com/en/winged-victory-samothrace-guide/</loc>
